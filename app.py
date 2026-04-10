@@ -5,16 +5,47 @@ app = Flask(__name__)           # this file is the main program, stored in app v
 
 # Connecting to database
 app.config["SQLALCHEMY_DATABASE_URI"] ="sqlite:///student_management.sqlite3"
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False        # ⁉️why this code and what if I make spellign msitake
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False        # do not track every object modification automatically
+
 # connect database system to main app
 db = SQLAlchemy(app)
 
 # Creating Model
-    # Model is a python code that represent database table
+    # Model is a python class that represents a database table
     # Model for table student
 class Student(db.Model):
-    __tablename__ = "student"
+    # Dunder names: this is a special built-in style name in Python/SQLAlchemy.
+    __tablename__ = "student"   
     student_id = db.Column(db.Integer,primary_key=True, autoincrement=True)
     roll_number = db.Column(db.String, unique=True, nullable=False)
     first_name = db.Column(db.String, nullable=False)
     last_name = db.Column(db.String)
+
+    # Model for table course
+class Course(db.Model):
+    __tablename__ = "course"        # create/use a table named course
+    course_id = db.Column(db.Integer, primary_key=True, autoincrement = True)
+    course_code = db.Column(db.String, unique=True, nullable=False)
+    course_name = db.Column(db.String, nullable=False)
+    course_description = db.Column(db.String)
+
+    # Model for table enrollments
+class Enrollment(db.Model):
+    __tablename__ = "enrollments"
+    enrollment_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    estudent_id = db.Column(db.Integer,db.ForeignKey("student.student_id"), nullable=False) # ⁉️ why not use class Student here?
+    ecourse_id = db.Column(db.Integer, db.ForeignKey("course.course_id"), nullable=False)
+
+from flask import render_template
+# Add home route
+@app.route("/")
+def home():
+    return render_template("index.html")
+    #return "Welcome to student course management"
+
+
+if __name__ == "__main__":      # what is this "__main__"
+    app.run(debug=True)
+
+
+    # I want to use DB browser(SQLite) for creating database and then integrate in this app. How to do?
