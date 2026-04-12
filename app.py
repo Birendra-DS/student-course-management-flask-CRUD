@@ -1,5 +1,6 @@
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
+from flask_restful import request
 
 app = Flask(__name__)           # this file is the main program, stored in app variable
 
@@ -43,9 +44,29 @@ def home():
     return render_template("index.html")
     #return "Welcome to student course management"
 
+@app.route("/student/create", methods=["GET","POST"])
+def create_student():
+    if request.method == "POST":
+        # take input from user
+            #Form field names and DB column names are independent, 
+            # but keeping them same reduces confusion.
+        # request.form
+            # data sent from HTML form(POST request)
+        roll = request.form["roll_number"]  # gives value entered in roll_number input
+        fname = request.form["first_name"]  # gives value entered in first_name input
+        lname = request.form["last_name"]   # gives value entered in last_name input
+
+        s = Student(roll_number=roll,
+                    first_name = fname,
+                    last_name = lname)
+    
+        db.session.add(s)
+        db.session.commit()
+        return "Student added successfully"
+    return render_template("create_student.html")
+
+
 
 if __name__ == "__main__":      # what is this "__main__"
     app.run(debug=True)
 
-
-    # I want to use DB browser(SQLite) for creating database and then integrate in this app. How to do?
