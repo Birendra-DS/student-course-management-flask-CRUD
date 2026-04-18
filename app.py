@@ -52,7 +52,7 @@ def create_student():
             # but keeping them same reduces confusion.
         # request.form
             # data sent from HTML form(POST request)
-        roll = request.form["roll_number"]  # gives value entered in roll_number input
+        roll = request.form["roll_number"]  # gives value entered in roll_number inputs
         fname = request.form["first_name"]  # gives value entered in first_name input
         lname = request.form["last_name"]   # gives value entered in last_name input
 
